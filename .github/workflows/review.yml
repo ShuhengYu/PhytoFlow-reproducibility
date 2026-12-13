@@ -1,26 +1,66 @@
 name: Public review download
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 permissions: {}
 jobs:
-  anonymous:
-    name: Anonymous archive download and offline checks
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    name: R3 reviewer link and preservation copy
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
     steps:
-      - name: Fetch the public commit without checkout or credentials
+      - name: Download the public tag and verify the three numbered files
         shell: bash
         run: |
           set -euo pipefail
           uname -srm
-          python3 -V
-          cd "$RUNNER_TEMP"
-          curl -q --fail --show-error --silent --location --retry 2 --max-time 120 \
-            --write-out 'HTTP %{http_code}, %{size_download} bytes, %{time_total} seconds\n' \
-            "https://codeload.github.com/$GITHUB_REPOSITORY/zip/$GITHUB_SHA" -o review.zip
-          unzip -q review.zip
-          cd "PhytoFlow-reproducibility-$GITHUB_SHA"
+          python -V
+          curl -q --fail --silent --show-error --location --retry 2 --max-time 160 \
+            --write-out 'GitHub HTTP %{http_code}, %{size_download} bytes, %{time_total} seconds\n' \
+            'https://github.com/ShuhengYu/PhytoFlow-reproducibility/archive/refs/tags/r3.zip' -o release.zip
+          python -I -S - <<'PY'
+          from zipfile import ZipFile
+          with ZipFile("release.zip") as z:
+              assert z.testzip() is None
+              print("Git commit", z.comment.decode())
+              assert z.comment.decode() == "03701a01c25527fd05c3ccc31b83c6d15d53f86c"
+              z.extractall("guest")
+          PY
+          cd guest/PhytoFlow-reproducibility-r3
           sha256sum -c SHA256SUMS.txt
-          time python3 -I -S check_artifacts.py
+          time python -I -S check_artifacts.py
+      - name: Fetch the preservation copy directly from Software Heritage
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir preserved
+          cd preserved
+          python -I -S - <<'PY'
+          import json, subprocess, hashlib, pathlib
+          def fetch(resource, dest):
+              url = "https://archive.softwareheritage.org/api/1/" + resource + "/"
+              subprocess.run(["curl", "-q", "--silent", "--show-error", "--fail", "--location",
+                  "--max-time", "160", "--retry", "2", "--write-out", dest + " HTTP %{http_code}, %{size_download} bytes, %{time_total} seconds\n",
+                  "-o", dest, url], check=True)
+              return pathlib.Path(dest).read_bytes()
+          rev="03701a01c25527fd05c3ccc31b83c6d15d53f86c"
+          ref=json.loads(fetch("revision/"+rev, "revision.json"))
+          assert ref["id"]==rev and ref["directory"]=="bd6e095a69ad9aa739c266589a14680c47132761"
+          tree=json.loads(fetch("directory/"+ref["directory"], "directory.json"))
+          records={v["name"]:v for v in tree}
+          for name in ("Additional_file_2.zip","Additional_file_3.zip","Additional_file_4.csv","SHA256SUMS.txt","check_artifacts.py","README.md"):
+              entry=records[name]
+              assert entry["status"]=="visible"
+              data=fetch("content/sha1_git:"+entry["target"]+"/raw", name)
+              assert len(data)==entry["length"]
+              assert hashlib.sha256(data).hexdigest()==entry["checksums"]["sha256"]
+              assert data==(pathlib.Path("../guest/PhytoFlow-reproducibility-r3")/name).read_bytes()
+              print(name, "identical in both repositories", flush=True)
+          PY
+          sha256sum -c SHA256SUMS.txt
+          time python -I -S check_artifacts.py
+
