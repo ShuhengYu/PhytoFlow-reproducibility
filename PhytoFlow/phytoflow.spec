@@ -1,0 +1,97 @@
+# -*- mode: python ; coding: utf-8 -*-
+"""Cross-platform PyInstaller build spec for PhytoFlow (Windows / macOS / Linux)."""
+
+import os
+import sys
+from pathlib import Path
+from PyInstaller.utils.hooks import collect_submodules
+
+sys.path.insert(0, SPECPATH)
+from phytoflow.charts.replay_files import SOURCES
+
+block_cipher = None
+
+# A locally staged GTK stack can be visible to gi during analysis, but frozen
+# programs replace GI_TYPELIB_PATH. Preserve the explicitly staged bindings.
+staged_gi = []
+if sys.platform.startswith("linux"):
+    for folder in filter(None, os.environ.get("GI_TYPELIB_PATH", "").split(os.pathsep)):
+        for version, soup in (("4.1", "3.0"), ("4.0", "2.4")):
+            bindings = [Path(folder) / f"{name}-{v}.typelib" for name, v in (
+                ("WebKit2", version), ("JavaScriptCore", version), ("Soup", soup)
+            )]
+            if all(p.is_file() for p in bindings):
+                staged_gi = [(str(p), "gi_typelibs") for p in bindings]
+                break
+        if staged_gi:
+            break
+
+hiddenimports = (
+    collect_submodules("uvicorn")
+    + collect_submodules("fastapi")
+    + collect_submodules("webview")
+    + collect_submodules("phytoflow.charts")
+    + [
+        "matplotlib.backends.backend_svg",
+        "matplotlib.backends.backend_agg",
+        "matplotlib.backends.backend_pdf",
+        "openpyxl",
+    ]
+)
+
+a = Analysis(
+    ["phytoflow/main.py"],
+    pathex=["."],
+    binaries=[],
+    datas=[
+        *staged_gi,
+        ("frontend", "frontend"),
+        ("plugins", "plugins"),
+        ("phytoflow/core/worker_contract.py", "phytoflow/core"),
+        ("LICENSE", "."),
+        ("THIRD_PARTY_LICENSES.md", "."),
+        *((src, str(Path("chart_sources") / Path(src).parent)) for src in SOURCES),
+    ],
+    hiddenimports=hiddenimports,
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=["tkinter", "IPython", "jupyter"],
+    cipher=block_cipher,
+    noarchive=False,
+)
+
+a.datas = [item for item in a.datas if "__pycache__" not in item[0] and not item[0].endswith(".pyc")]
+pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name="PhytoFlow",
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    console=False,
+)
+
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.zipfiles,
+    a.datas,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    name="PhytoFlow",
+)
+
+# macOS .app bundle target (Darwin only)
+if sys.platform == "darwin":
+    app = BUNDLE(
+        coll,
+        name="PhytoFlow.app",
+        bundle_identifier="org.phytoflow.workbench",
+    )

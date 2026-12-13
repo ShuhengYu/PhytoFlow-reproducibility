@@ -1,0 +1,50 @@
+Data origin and terms, 13 December 2026
+
+The authors supply project-derived summaries for verification. The MIT license
+covers PhytoFlow code, not the external resources below.
+
+Crop measurements
+Six matrices contain numerical outputs of the authors' analysis of public reads.
+B. napus, PRJNA682529, Xu et al., doi:10.3390/genes13081493, Darmor-bzh v10
+from BnaOmics (Cui et al., https://bnaomics.ocri-genomics.net/).
+B. rapa, PRJDB14827, Nishikawa et al., doi:10.1007/s00122-023-04378-y,
+Chiifu v4.1 from BRAD (https://brassicadb.org/).
+Public read records: https://www.ebi.ac.uk/ena/browser/view/PRJNA682529 and
+https://www.ebi.ac.uk/ena/browser/view/PRJDB14827 . See https://www.insdc.org/about-insdc/
+Original crop identifiers were replaced by the one-based rank of each gene ID
+in the sorted unique set for that crop, prefixed by Bna or Bra and padded to
+six digits. Row order and measured counts are unchanged. The key is consistent
+across fits, but is not a genomic coordinate. No original FASTA, GFF or FASTQ
+files are included. The compact effects and family selections are analysis
+outputs. They support statistical checks, not locus-level annotation validation.
+
+Arabidopsis
+Authors' published WT counts are downloaded directly from NCBI GEO on request.
+Anielska-Mazur et al., doi:10.1093/plphys/kiag502, GSE289280 / PRJNA1222333.
+https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289280
+https://www.ncbi.nlm.nih.gov/home/about/policies/
+Ten per-sample URLs, accession numbers and hashes are in geo.json.
+Only the fitted statistics, selected family IDs and summaries are distributed here.
+
+GO data attribution
+Copyright remains with the Gene Ontology Consortium and contributors.
+Source data from the Gene Ontology Consortium (https://geneontology.org/),
+including TAIR association records as distributed by GOC (header credits include
+UniProt and PANTHER). See https://geneontology.org/docs/go-citation-policy/
+GOC data and the provided modified four-column mapping are under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+No warranty is provided. No endorsement is implied. Keep this attribution,
+the license and a record of changes with any further distribution.
+GAF header generated 2026-05-21, https://current.geneontology.org/annotations/tair.gaf.gz
+Ontology data-version releases/2026-07-26, https://purl.obolibrary.org/obo/go/go-basic.obo
+These upstream URLs change. The frozen, gzip-compressed go.tsv.gz is sufficient.
+The authors removed NOT assertions, recovered locus IDs from identifiers, symbols
+and synonyms, joined GO identifiers to ontology names and namespaces and sorted
+the unique four-field rows. This mapping is modified from its original sources.
+The version dates refer to two input headers, not to a single matched release.
+
+Profiles
+InterPro / Pfam, WRKY PF03106.23 and NAM PF02365.22. Unchanged HMM data.
+https://interpro-documentation.readthedocs.io/en/latest/license.html
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+Use the files in models for reference. They do not replace protein sequences.

@@ -1,0 +1,62 @@
+{
+  "tag": "v0.5.2",
+  "release": "https://github.com/ShuhengYu/PhytoFlow/releases/tag/v0.5.2",
+  "release_id": 479521935,
+  "verified_at_beijing": "2026-12-13 09:07:25",
+  "build_commit": "81f9b8ee3b6dc933838c7287a08cf75a7dd469b9",
+  "original_tag_commit": "780d250d00661a6468dee3fe374465f293ad5000",
+  "build_run": 49003583575,
+  "native_run": 49003587377,
+  "assets": [
+    {
+      "filename": "PhytoFlow-Windows-x64.zip",
+      "previous_asset_id": 870341039,
+      "previous_sha256": "f812be0cbacc19738c7edc6a2017777940e15b30bc0e93fc3714047209032efc",
+      "asset_id": 872439288,
+      "sha256": "1efd78bbd9bc7c3cdff18072a8430cab7e57bf6445d2561ee557e197ff7f252f",
+      "size": 92560556,
+      "url": "https://github.com/ShuhengYu/PhytoFlow/releases/download/v0.5.2/PhytoFlow-Windows-x64.zip",
+      "redownloaded": true
+    },
+    {
+      "filename": "PhytoFlow-Linux-x64.tar.gz",
+      "previous_asset_id": 870341037,
+      "previous_sha256": "bb5d51050b989374e9da701a7cc6c95b70515a6d066dd1811f2a6e7c99c5d87c",
+      "asset_id": 872439285,
+      "sha256": "48377b5c71342f87dd3060c3c38e4c9aafcf2edce6855cd56392c7e2b7bdadc3",
+      "size": 135309033,
+      "url": "https://github.com/ShuhengYu/PhytoFlow/releases/download/v0.5.2/PhytoFlow-Linux-x64.tar.gz",
+      "redownloaded": true
+    },
+    {
+      "filename": "PhytoFlow-macOS-arm64.zip",
+      "previous_asset_id": 870341040,
+      "previous_sha256": "8fb23d78ddf4c6cb22698841db38c9ca66e067c41fbe5f62472c0e48376e9c22",
+      "asset_id": 872442256,
+      "sha256": "ef78831396ab32271b475a9af3409b1d934eea4b80c4206391bf7664659353bf",
+      "size": 66186508,
+      "url": "https://github.com/ShuhengYu/PhytoFlow/releases/download/v0.5.2/PhytoFlow-macOS-arm64.zip",
+      "redownloaded": true
+    },
+    {
+      "filename": "PhytoFlow-macOS-x86_64.zip",
+      "previous_asset_id": 870341030,
+      "previous_sha256": "9d9132214f58122127d39e8d0d89e84842da3ce5c30b156632f4055a8748d652",
+      "asset_id": 872439287,
+      "sha256": "b4542f701db60654dc8c0883b8ec6c2c5e478e8e6e3ccf60310893dd3b9b442b",
+      "size": 72833724,
+      "url": "https://github.com/ShuhengYu/PhytoFlow/releases/download/v0.5.2/PhytoFlow-macOS-x86_64.zip",
+      "redownloaded": true
+    },
+    {
+      "filename": "SHA256SUMS.txt",
+      "previous_asset_id": 870341033,
+      "previous_sha256": "ebd1e9a4f5d88895fac5e632c0212426cc0e6421a30c87cfc0e477756aa3035e",
+      "asset_id": 872442321,
+      "sha256": "5969b4aba387f0dfcf65fbbf1f22012597ccaaff4926f7d1140a5b36a06f70cd",
+      "size": 370,
+      "url": "https://github.com/ShuhengYu/PhytoFlow/releases/download/v0.5.2/SHA256SUMS.txt",
+      "redownloaded": true
+    }
+  ]
+}

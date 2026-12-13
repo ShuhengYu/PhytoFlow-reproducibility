@@ -1,0 +1,608 @@
+﻿table,row,column,field,value
+1,1,1,Input,Paired reads
+1,1,2,Local analysis,Native Kallisto [7]
+1,1,3,Remote Linux analysis,"fastp and Salmon or HISAT2 with featureCounts [8, 9, 10, 11]"
+1,2,1,Input,Gene counts
+1,2,2,Local analysis,Python moderated t test
+1,2,3,Remote Linux analysis,"DESeq2 or edgeR [12, 13]"
+1,3,1,Input,Reference and HMM
+1,3,2,Local analysis,"HMMER, MAFFT and UPGMA"
+1,3,3,Remote Linux analysis,"HMMER, optional seed filtering, MAFFT and FastTree or IQ-TREE [14, 15, 16]"
+1,4,1,Input,Synthetic example
+1,4,2,Local analysis,Built-in demonstration
+1,4,3,Remote Linux analysis,RNA example only
+2,1,1,Species,B. napus
+2,1,2,Pair,S/H
+2,1,3,Shared,13482
+2,1,4,Union,18900
+2,1,5,J,0.7133
+2,1,6,n,56167
+2,1,7,r,0.9168
+2,1,8,rho,0.9443
+2,2,1,Species,B. napus
+2,2,2,Pair,D/E
+2,2,3,Shared,14988
+2,2,4,Union,17007
+2,2,5,J,0.8813
+2,2,6,n,60734
+2,2,7,r,0.9981
+2,2,8,rho,0.9996
+2,3,1,Species,B. rapa
+2,3,2,Pair,S/H
+2,3,3,Shared,169
+2,3,4,Union,419
+2,3,5,J,0.4033
+2,3,6,n,21863
+2,3,7,r,0.8827
+2,3,8,rho,0.9106
+2,4,1,Species,B. rapa
+2,4,2,Pair,D/E
+2,4,3,Shared,116
+2,4,4,Union,262
+2,4,5,J,0.4427
+2,4,6,n,22513
+2,4,7,r,0.9973
+2,4,8,rho,0.9998
+2,5,1,Species,A. thaliana
+2,5,2,Pair,D/E
+2,5,3,Shared,8815
+2,5,4,Union,9259
+2,5,5,J,0.9520
+2,5,6,n,20283
+2,5,7,r,0.9963
+2,5,8,rho,0.9993
+3,1,1,Set,BnaWRKY
+3,1,2,Matched,291
+3,1,3,Zero,46
+3,1,4,Untested,92
+3,1,5,Higher,65
+3,1,6,Lower,8
+3,2,1,Set,BraWRKY
+3,2,2,Matched,150
+3,2,3,Zero,46
+3,2,4,Untested,93
+3,2,5,Higher,0
+3,2,6,Lower,0
+3,3,1,Set,AtWRKY
+3,3,2,Matched,72
+3,3,3,Zero,9
+3,3,4,Untested,13
+3,3,5,Higher,37
+3,3,6,Lower,1
+3,4,1,Set,AtNAC
+3,4,2,Matched,114
+3,4,3,Zero,31
+3,4,4,Untested,47
+3,4,5,Higher,44
+3,4,6,Lower,9
+S1A,1,1,Sample,T0-1
+S1A,1,2,Run,SRR13197314
+S1A,1,3,BioSample,SAMN16993239
+S1A,1,4,Read pairs,21789838
+S1A,1,5,Bytes,3004192930
+S1A,2,1,Sample,T0-2
+S1A,2,2,Run,SRR13197313
+S1A,2,3,BioSample,SAMN16993240
+S1A,2,4,Read pairs,18410955
+S1A,2,5,Bytes,2530277753
+S1A,3,1,Sample,T0-3
+S1A,3,2,Run,SRR13197304
+S1A,3,3,BioSample,SAMN16993241
+S1A,3,4,Read pairs,25767565
+S1A,3,5,Bytes,3536484430
+S1A,4,1,Sample,T24-1
+S1A,4,2,Run,SRR13197300
+S1A,4,3,BioSample,SAMN16993245
+S1A,4,4,Read pairs,23346667
+S1A,4,5,Bytes,3181048936
+S1A,5,1,Sample,T24-2
+S1A,5,2,Run,SRR13197299
+S1A,5,3,BioSample,SAMN16993246
+S1A,5,4,Read pairs,25503735
+S1A,5,5,Bytes,3492193727
+S1A,6,1,Sample,T24-3
+S1A,6,2,Run,SRR13197298
+S1A,6,3,BioSample,SAMN16993247
+S1A,6,4,Read pairs,25905916
+S1A,6,5,Bytes,3649901169
+S1B,1,1,Sample,BL3F3_CC_1
+S1B,1,2,Run,DRR420813
+S1B,1,3,BioSample,SAMD00560951
+S1B,1,4,Read pairs,1794185
+S1B,1,5,Bytes,178595170
+S1B,2,1,Sample,BL3F3_CC_2
+S1B,2,2,Run,DRR420814
+S1B,2,3,BioSample,SAMD00560952
+S1B,2,4,Read pairs,2158343
+S1B,2,5,Bytes,216879800
+S1B,3,1,Sample,BL3F3_CC_3
+S1B,3,2,Run,DRR420815
+S1B,3,3,BioSample,SAMD00560953
+S1B,3,4,Read pairs,1990151
+S1B,3,5,Bytes,199334568
+S1B,4,1,Sample,BL3F3_KK_1
+S1B,4,2,Run,DRR420816
+S1B,4,3,BioSample,SAMD00560954
+S1B,4,4,Read pairs,1630864
+S1B,4,5,Bytes,158687078
+S1B,5,1,Sample,BL3F3_KK_2
+S1B,5,2,Run,DRR420817
+S1B,5,3,BioSample,SAMD00560955
+S1B,5,4,Read pairs,1549672
+S1B,5,5,Bytes,153243498
+S1B,6,1,Sample,BL3F3_KK_3
+S1B,6,2,Run,DRR420818
+S1B,6,3,BioSample,SAMD00560956
+S1B,6,4,Read pairs,1439734
+S1B,6,5,Bytes,142404446
+S1C,1,1,Sample,WT_25d_1
+S1C,1,2,GEO,GSM8788316
+S1C,1,3,Run,SRR32309067
+S1C,1,4,Column sum,1986106
+S1C,2,1,Sample,WT_25d_2
+S1C,2,2,GEO,GSM8788317
+S1C,2,3,Run,SRR32309066
+S1C,2,4,Column sum,2343212
+S1C,3,1,Sample,WT_25d_3
+S1C,3,2,GEO,GSM8788318
+S1C,3,3,Run,SRR32309065
+S1C,3,4,Column sum,1549593
+S1C,4,1,Sample,WT_25d_4
+S1C,4,2,GEO,GSM8788319
+S1C,4,3,Run,SRR32309064
+S1C,4,4,Column sum,1827674
+S1C,5,1,Sample,WT_25d_5
+S1C,5,2,GEO,GSM8788320
+S1C,5,3,Run,SRR32309063
+S1C,5,4,Column sum,985639
+S1C,6,1,Sample,WT_45d_1
+S1C,6,2,GEO,GSM8788321
+S1C,6,3,Run,SRR32309062
+S1C,6,4,Column sum,963557
+S1C,7,1,Sample,WT_45d_2
+S1C,7,2,GEO,GSM8788322
+S1C,7,3,Run,SRR32309061
+S1C,7,4,Column sum,977910
+S1C,8,1,Sample,WT_45d_3
+S1C,8,2,GEO,GSM8788323
+S1C,8,3,Run,SRR32309060
+S1C,8,4,Column sum,637536
+S1C,9,1,Sample,WT_45d_4
+S1C,9,2,GEO,GSM8788324
+S1C,9,3,Run,SRR32309055
+S1C,9,4,Column sum,906980
+S1C,10,1,Sample,WT_45d_5
+S1C,10,2,GEO,GSM8788325
+S1C,10,3,Run,SRR32309054
+S1C,10,4,Column sum,1223813
+S2,1,1,Locus,AT5G45890
+S2,1,2,Marker,SAG12
+S2,1,3,D effect,+13.890
+S2,1,4,D adj. P,7.76e-23
+S2,1,5,E effect,+13.549
+S2,1,6,E adj. P,2.83e-09
+S2,2,1,Locus,AT5G13080
+S2,2,2,Marker,WRKY75
+S2,2,3,D effect,+8.364
+S2,2,4,D adj. P,7.34e-16
+S2,2,5,E effect,+8.096
+S2,2,6,E adj. P,6.55e-09
+S2,3,1,Locus,AT5G39610
+S2,3,2,Marker,ORE1
+S2,3,3,D effect,+5.507
+S2,3,4,D adj. P,8.35e-29
+S2,3,5,E effect,+5.452
+S2,3,6,E adj. P,6.68e-09
+S2,4,1,Locus,AT1G69490
+S2,4,2,Marker,NAP
+S2,4,3,D effect,+3.543
+S2,4,4,D adj. P,9.4e-15
+S2,4,5,E effect,+3.506
+S2,4,6,E adj. P,1.58e-06
+S2,5,1,Locus,AT4G23810
+S2,5,2,Marker,WRKY53
+S2,5,3,D effect,+2.353
+S2,5,4,D adj. P,0.000632
+S2,5,5,E effect,+2.345
+S2,5,6,E adj. P,0.00426
+S2,6,1,Locus,AT1G62300
+S2,6,2,Marker,WRKY6
+S2,6,3,D effect,+1.597
+S2,6,4,D adj. P,0.000786
+S2,6,5,E effect,+1.610
+S2,6,6,E adj. P,0.00221
+S2,7,1,Locus,AT1G67090
+S2,7,2,Marker,RBCS1A
+S2,7,3,D effect,-5.153
+S2,7,4,D adj. P,1.46e-36
+S2,7,5,E effect,-5.159
+S2,7,6,E adj. P,6.64e-08
+S2,8,1,Locus,AT1G29930
+S2,8,2,Marker,CAB1
+S2,8,3,D effect,-5.665
+S2,8,4,D adj. P,2.17e-28
+S2,8,5,E effect,-5.674
+S2,8,6,E adj. P,2e-07
+S3,1,1,Element,ABRE
+S3,1,2,Category,Hormone
+S3,1,3,Pattern,ACGTG[GT]
+S3,1,4,Site key,ABRE
+S3,2,1,Element,CGTCA-motif
+S3,2,2,Category,Hormone
+S3,2,3,Pattern,CGTCA
+S3,2,4,Site key,MeJA_CGTCA_TGACG
+S3,3,1,Element,TGACG-motif
+S3,3,2,Category,Hormone
+S3,3,3,Pattern,TGACG
+S3,3,4,Site key,MeJA_CGTCA_TGACG
+S3,4,1,Element,TCA-element
+S3,4,2,Category,Hormone
+S3,4,3,Pattern,CCATCTTTTT|TCAGAAGAGG
+S3,4,4,Site key,TCA-element
+S3,5,1,Element,TGA-element
+S3,5,2,Category,Hormone
+S3,5,3,Pattern,AACGAC
+S3,5,4,Site key,TGA-element
+S3,6,1,Element,AuxRR-core
+S3,6,2,Category,Hormone
+S3,6,3,Pattern,GGTCCAT
+S3,6,4,Site key,AuxRR-core
+S3,7,1,Element,P-box
+S3,7,2,Category,Hormone
+S3,7,3,Pattern,CCTTTTG
+S3,7,4,Site key,P-box
+S3,8,1,Element,GARE-motif
+S3,8,2,Category,Hormone
+S3,8,3,Pattern,TCTGTTG
+S3,8,4,Site key,GARE-motif
+S3,9,1,Element,ERE
+S3,9,2,Category,Hormone
+S3,9,3,Pattern,ATTTTAAA
+S3,9,4,Site key,ERE
+S3,10,1,Element,MBS
+S3,10,2,Category,Stress
+S3,10,3,Pattern,CAACTG
+S3,10,4,Site key,MBS
+S3,11,1,Element,DRE/CRT
+S3,11,2,Category,Stress
+S3,11,3,Pattern,[AG]CCGAC
+S3,11,4,Site key,DRE/CRT
+S3,12,1,Element,LTR
+S3,12,2,Category,Stress
+S3,12,3,Pattern,CCGAAA
+S3,12,4,Site key,LTR
+S3,13,1,Element,ARE
+S3,13,2,Category,Stress
+S3,13,3,Pattern,AAACCA
+S3,13,4,Site key,ARE
+S3,14,1,Element,W-box
+S3,14,2,Category,Defense
+S3,14,3,Pattern,TTGAC[CT]
+S3,14,4,Site key,W-box
+S3,15,1,Element,TC-rich
+S3,15,2,Category,Defense
+S3,15,3,Pattern,ATTTTCTCCA|GTTTTCTTAC
+S3,15,4,Site key,TC-rich
+S3,16,1,Element,WUN-motif
+S3,16,2,Category,Defense
+S3,16,3,Pattern,AAATTTCCT
+S3,16,4,Site key,WUN-motif
+S3,17,1,Element,G-box
+S3,17,2,Category,Light
+S3,17,3,Pattern,CACGTG
+S3,17,4,Site key,G-box
+S3,18,1,Element,Box-4
+S3,18,2,Category,Light
+S3,18,3,Pattern,ATTAAT
+S3,18,4,Site key,Box-4
+S3,19,1,Element,TCT-motif
+S3,19,2,Category,Light
+S3,19,3,Pattern,TCTTAC
+S3,19,4,Site key,TCT-motif
+S3,20,1,Element,CAT-box
+S3,20,2,Category,Development
+S3,20,3,Pattern,GCCACT
+S3,20,4,Site key,CAT-box
+S4,1,1,Route,Bna S+D
+S4,1,2,Valid,60734
+S4,1,3,Higher,7768
+S4,1,4,Lower,7721
+S4,1,5,DEGs,15489
+S4,1,6,Raw,16917
+S4,1,7,Threads,8
+S4,1,8,Time (s),1535.2
+S4,2,1,Route,Bna H+D
+S4,2,2,Valid,60642
+S4,2,3,Higher,8211
+S4,2,4,Lower,8682
+S4,2,5,DEGs,16893
+S4,2,6,Raw,16893
+S4,2,7,Threads,8
+S4,2,8,Time (s),5535.6
+S4,3,1,Route,Bna S+E
+S4,3,2,Valid,71667
+S4,3,3,Higher,8142
+S4,3,4,Lower,8364
+S4,3,5,DEGs,16506
+S4,3,6,Raw,17875
+S4,3,7,Threads,4
+S4,3,8,Time (s),2890.3
+S4,4,1,Route,Bra S+D
+S4,4,2,Valid,22513
+S4,4,3,Higher,116
+S4,4,4,Lower,141
+S4,4,5,DEGs,257
+S4,4,6,Raw,282
+S4,4,7,Threads,8
+S4,4,8,Time (s),174.1
+S4,5,1,Route,Bra H+D
+S4,5,2,Valid,24831
+S4,5,3,Higher,154
+S4,5,4,Lower,177
+S4,5,5,DEGs,331
+S4,5,6,Raw,331
+S4,5,7,Threads,8
+S4,5,8,Time (s),489.1
+S4,6,1,Route,Bra S+E
+S4,6,2,Valid,29789
+S4,6,3,Higher,54
+S4,6,4,Lower,67
+S4,6,5,DEGs,121
+S4,6,6,Raw,440
+S4,6,7,Threads,8
+S4,6,8,Time (s),141.0
+S4,7,1,Route,WT D
+S4,7,2,Valid,20283
+S4,7,3,Higher,3984
+S4,7,4,Lower,4886
+S4,7,5,DEGs,8870
+S4,7,6,Raw,8870
+S4,7,7,Threads,4
+S4,7,8,Time (s),48.0
+S4,8,1,Route,WT E
+S4,8,2,Valid,22860
+S4,8,3,Higher,4125
+S4,8,4,Lower,5079
+S4,8,5,DEGs,9204
+S4,8,6,Raw,9204
+S4,8,7,Threads,4
+S4,8,8,Time (s),24.0
+S4,9,1,Route,WT6 D
+S4,9,2,Valid,18801
+S4,9,3,Higher,3216
+S4,9,4,Lower,3946
+S4,9,5,DEGs,7162
+S4,9,6,Raw,7162
+S4,9,7,Threads,4
+S4,9,8,Time (s),40.0
+S5,1,1,Set,AtWRKY
+S5,1,2,Run,406d47
+S5,1,3,Threads,4
+S5,1,4,Time (s),74.2
+S5,1,5,Genes,72
+S5,1,6,Valid of all,25 of 51
+S5,1,7,Median,0.3174
+S5,2,1,Set,AtNAC
+S5,2,2,Run,a3e152
+S5,2,3,Threads,4
+S5,2,4,Time (s),66.0
+S5,2,5,Genes,114
+S5,2,6,Valid of all,46 of 75
+S5,2,7,Median,0.3011
+S5,3,1,Set,AtWRKY
+S5,3,2,Run,fd78c1
+S5,3,3,Threads,4
+S5,3,4,Time (s),75.0
+S5,3,5,Genes,72
+S5,3,6,Valid of all,27 of 50
+S5,3,7,Median,0.3026
+S5,4,1,Set,BjuEnWRKY
+S5,4,2,Run,ae956b
+S5,4,3,Threads,4
+S5,4,4,Time (s),105.1
+S5,4,5,Genes,175
+S5,4,6,Valid of all,99 of 105
+S5,4,7,Median,0.2562
+S5,5,1,Set,BcaWRKY
+S5,5,2,Run,9931f8
+S5,5,3,Threads,4
+S5,5,4,Time (s),132.2
+S5,5,5,Genes,288
+S5,5,6,Valid of all,158 of 163
+S5,5,7,Median,0.2708
+S5,6,1,Set,BjuBrWRKY
+S5,6,2,Run,b592ec
+S5,6,3,Threads,4
+S5,6,4,Time (s),120.1
+S5,6,5,Genes,297
+S5,6,6,Valid of all,161 of 163
+S5,6,7,Median,0.2753
+S5,7,1,Set,BnaWRKY
+S5,7,2,Run,d152a2
+S5,7,3,Threads,4
+S5,7,4,Time (s),135.3
+S5,7,5,Genes,291
+S5,7,6,Valid of all,149 of 153
+S5,7,7,Median,0.2651
+S5,8,1,Set,BraWRKY
+S5,8,2,Run,c8ff61
+S5,8,3,Threads,8
+S5,8,4,Time (s),66.0
+S5,8,5,Genes,150
+S5,8,6,Valid of all,89 of 97
+S5,8,7,Median,0.2590
+S5,9,1,Set,BnaWRKY
+S5,9,2,Run,4455d5
+S5,9,3,Threads,8
+S5,9,4,Time (s),155.0
+S5,9,5,Genes,291
+S5,9,6,Valid of all,149 of 153
+S5,9,7,Median,0.2651
+S6,1,1,Background,Tested
+S6,1,2,Genes,20283
+S6,1,3,DEGs,8870
+S6,1,4,Terms,2382
+S6,1,5,Zero hits,70
+S6,1,6,FDR < 0.05,117
+S6,2,1,Background,Annotated
+S6,2,2,Genes,15487
+S6,2,3,DEGs,6960
+S6,2,4,Terms,2382
+S6,2,5,Zero hits,70
+S6,2,6,FDR < 0.05,103
+S6,3,1,Background,All rows
+S6,3,2,Genes,37336
+S6,3,3,DEGs,8870
+S6,3,4,Terms,2607
+S6,3,5,Zero hits,117
+S6,3,6,FDR < 0.05,615
+S7,1,1,Family,BnaWRKY
+S7,1,2,Selected,291
+S7,1,3,All zero,46
+S7,1,4,Untested,92
+S7,1,5,At 1,65/8
+S7,1,6,At 2,38/3
+S7,1,7,Restored,65/8
+S7,2,1,Family,BraWRKY
+S7,2,2,Selected,150
+S7,2,3,All zero,46
+S7,2,4,Untested,93
+S7,2,5,At 1,0/0
+S7,2,6,At 2,0/0
+S7,2,7,Restored,0/0
+S7,3,1,Family,AtWRKY
+S7,3,2,Selected,72
+S7,3,3,All zero,9
+S7,3,4,Untested,13
+S7,3,5,At 1,37/1
+S7,3,6,At 2,28/0
+S7,3,7,Restored,37/1
+S7,4,1,Family,AtNAC
+S7,4,2,Selected,114
+S7,4,3,All zero,31
+S7,4,4,Untested,47
+S7,4,5,At 1,44/9
+S7,4,6,At 2,33/8
+S7,4,7,Restored,44/9
+S8,1,1,Reference,Darmor-bzh v10
+S8,1,2,Conversion,Standard
+S8,1,3,PhytoFlow,108190
+S8,1,4,With exon,59458
+S8,1,5,CDS fallback,48732
+S8,1,6,Equal,108190
+S8,2,1,Reference,Darmor-bzh v10
+S8,2,2,Conversion,Forced
+S8,2,3,PhytoFlow,108190
+S8,2,4,With exon,108190
+S8,2,5,CDS fallback,0
+S8,2,6,Equal,108190
+S8,3,1,Reference,Chiifu v4.1
+S8,3,2,Conversion,Standard
+S8,3,3,PhytoFlow,83470
+S8,3,4,With exon,83470
+S8,3,5,CDS fallback,0
+S8,3,6,Equal,83470
+S8,4,1,Reference,Chiifu v4.1
+S8,4,2,Conversion,Forced
+S8,4,3,PhytoFlow,83470
+S8,4,4,With exon,83470
+S8,4,5,CDS fallback,0
+S8,4,6,Equal,83470
+S9,1,1,Setting,One thread
+S9,1,2,Run,1 to 3
+S9,1,3,Columns,2859
+S9,1,4,Pairs,50
+S9,1,5,Valid,27
+S9,1,6,Median Ka/Ks,0.290132
+S9,2,1,Setting,Four threads
+S9,2,2,Run,1
+S9,2,3,Columns,2771
+S9,2,4,Pairs,52
+S9,2,5,Valid,30
+S9,2,6,Median Ka/Ks,0.336255
+S9,3,1,Setting,Four threads
+S9,3,2,Run,2
+S9,3,3,Columns,2815
+S9,3,4,Pairs,48
+S9,3,5,Valid,27
+S9,3,6,Median Ka/Ks,0.317449
+S9,4,1,Setting,Four threads
+S9,4,2,Run,3
+S9,4,3,Columns,2762
+S9,4,4,Pairs,50
+S9,4,5,Valid,27
+S9,4,6,Median Ka/Ks,0.308919
+S9,5,1,Setting,Serial refinement
+S9,5,2,Run,1 to 3
+S9,5,3,Columns,2767
+S9,5,4,Pairs,52
+S9,5,5,Valid,30
+S9,5,6,Median Ka/Ks,0.310512
+S10,1,1,Crop,B. napus
+S10,1,2,Route,Salmon
+S10,1,3,Fit,DESeq2
+S10,1,4,Archived,15489
+S10,1,5,Replay,15489
+S10,1,6,Lost,0
+S10,1,7,Gained,0
+S10,1,8,Reversed,0
+S10,2,1,Crop,B. napus
+S10,2,2,Route,Salmon
+S10,2,3,Fit,edgeR
+S10,2,4,Archived,16506
+S10,2,5,Replay,16506
+S10,2,6,Lost,0
+S10,2,7,Gained,0
+S10,2,8,Reversed,0
+S10,3,1,Crop,B. napus
+S10,3,2,Route,HISAT2
+S10,3,3,Fit,DESeq2
+S10,3,4,Archived,16893
+S10,3,5,Replay,16893
+S10,3,6,Lost,0
+S10,3,7,Gained,0
+S10,3,8,Reversed,0
+S10,4,1,Crop,B. rapa
+S10,4,2,Route,Salmon
+S10,4,3,Fit,DESeq2
+S10,4,4,Archived,257
+S10,4,5,Replay,257
+S10,4,6,Lost,0
+S10,4,7,Gained,0
+S10,4,8,Reversed,0
+S10,5,1,Crop,B. rapa
+S10,5,2,Route,Salmon
+S10,5,3,Fit,edgeR
+S10,5,4,Archived,121
+S10,5,5,Replay,121
+S10,5,6,Lost,0
+S10,5,7,Gained,0
+S10,5,8,Reversed,0
+S10,6,1,Crop,B. rapa
+S10,6,2,Route,HISAT2
+S10,6,3,Fit,DESeq2
+S10,6,4,Archived,331
+S10,6,5,Replay,331
+S10,6,6,Lost,0
+S10,6,7,Gained,0
+S10,6,8,Reversed,0
+S11,1,1,Platform,Windows x64
+S11,1,2,Web view,WebView2
+S11,1,3,Tests,119
+S11,1,4,Release hash,1efd78bbd9bc
+S11,1,5,Rebuild hash,2f29222a475d
+S11,2,1,Platform,Linux x64
+S11,2,2,Web view,WebKitGTK
+S11,2,3,Tests,119
+S11,2,4,Release hash,48377b5c7134
+S11,2,5,Rebuild hash,45fbca2365e0
+S11,3,1,Platform,macOS arm64
+S11,3,2,Web view,WKWebView
+S11,3,3,Tests,119
+S11,3,4,Release hash,ef78831396ab
+S11,3,5,Rebuild hash,2d03aef92303
+S11,4,1,Platform,macOS x86_64
+S11,4,2,Web view,WKWebView
+S11,4,3,Tests,119
+S11,4,4,Release hash,b4542f701db6
+S11,4,5,Rebuild hash,bdbb9c3be765

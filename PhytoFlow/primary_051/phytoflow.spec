@@ -1,0 +1,75 @@
+# -*- mode: python ; coding: utf-8 -*-
+"""Cross-platform PyInstaller build spec for PhytoFlow (Windows / macOS / Linux)."""
+
+import sys
+from PyInstaller.utils.hooks import collect_submodules
+
+block_cipher = None
+
+hiddenimports = (
+    collect_submodules("uvicorn")
+    + collect_submodules("fastapi")
+    + collect_submodules("webview")
+    + collect_submodules("phytoflow.charts")
+    + [
+        "matplotlib.backends.backend_svg",
+        "matplotlib.backends.backend_agg",
+        "matplotlib.backends.backend_pdf",
+        "openpyxl",
+    ]
+)
+
+a = Analysis(
+    ["phytoflow/main.py"],
+    pathex=["."],
+    binaries=[],
+    datas=[
+        ("frontend", "frontend"),
+        ("plugins", "plugins"),
+        ("phytoflow/core/worker_contract.py", "phytoflow/core"),
+        ("LICENSE", "."),
+        ("THIRD_PARTY_LICENSES.md", "."),
+    ],
+    hiddenimports=hiddenimports,
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=["tkinter", "IPython", "jupyter"],
+    cipher=block_cipher,
+    noarchive=False,
+)
+
+a.datas = [item for item in a.datas if "__pycache__" not in item[0] and not item[0].endswith(".pyc")]
+pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name="PhytoFlow",
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    console=False,
+)
+
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.zipfiles,
+    a.datas,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    name="PhytoFlow",
+)
+
+# macOS .app bundle target (Darwin only)
+if sys.platform == "darwin":
+    app = BUNDLE(
+        coll,
+        name="PhytoFlow.app",
+        bundle_identifier="org.phytoflow.workbench",
+    )

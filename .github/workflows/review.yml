@@ -1,0 +1,26 @@
+name: Public review download
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  anonymous:
+    name: Anonymous archive download and offline checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Fetch the public commit without checkout or credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          uname -srm
+          python3 -V
+          cd "$RUNNER_TEMP"
+          curl -q --fail --show-error --silent --location --retry 2 --max-time 120 \
+            --write-out 'HTTP %{http_code}, %{size_download} bytes, %{time_total} seconds\n' \
+            "https://codeload.github.com/$GITHUB_REPOSITORY/zip/$GITHUB_SHA" -o review.zip
+          unzip -q review.zip
+          cd "PhytoFlow-reproducibility-$GITHUB_SHA"
+          sha256sum -c SHA256SUMS.txt
+          time python3 -I -S check_artifacts.py

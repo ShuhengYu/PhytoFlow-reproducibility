@@ -1,0 +1,42 @@
+{
+  "primary": {
+    "commit": "893449649015bf774f271a90630ff6d743a48bb0",
+    "tree": "c32f1f1388c4f6e2fc98b89d96b7507bffb13824",
+    "zip": "primary-8934496.zip",
+    "sha256": "c748ca77d6206ed9ddc915de06cb95be9d05d02519387f3d9641c9ce1ada4319",
+    "files": 135,
+    "url": "https://github.com/ShuhengYu/PhytoFlow/tree/893449649015bf774f271a90630ff6d743a48bb0"
+  },
+  "original-tag": {
+    "commit": "780d250d00661a6468dee3fe374465f293ad5000",
+    "tree": "113b9468e33dbb3c0783d69fa362788e6c0f7a1f",
+    "zip": "original-tag-780d250.zip",
+    "sha256": "2cb1b4a5cbdee847e2a011bfa713505b1a4b5ebf8a8a478f9f10eb65a1003d7f",
+    "files": 138,
+    "url": "https://github.com/ShuhengYu/PhytoFlow/tree/780d250d00661a6468dee3fe374465f293ad5000"
+  },
+  "desktop": {
+    "commit": "81f9b8ee3b6dc933838c7287a08cf75a7dd469b9",
+    "tree": "b998371362dc4f8a8419f374b6aecf42034f0240",
+    "zip": "desktop-81f9b8e.zip",
+    "sha256": "0bd7aafeb7db327fce852f50867be1a071de22574536e9474fe8a7d221a0e713",
+    "files": 169,
+    "url": "https://github.com/ShuhengYu/PhytoFlow/tree/81f9b8ee3b6dc933838c7287a08cf75a7dd469b9"
+  },
+  "validation": {
+    "commit": "8f7a13139ce6b449d5139c34dc0c0c35534c5893",
+    "tree": "489c6afc0ea3b790ec465bacfa11ac739e17413d",
+    "zip": "validation-8f7a131.zip",
+    "sha256": "cfe555239f8f8df95fb260e30fc59363dd9ba460e1d6fc6c89a4707eccce8113",
+    "files": 170,
+    "url": "https://github.com/ShuhengYu/PhytoFlow/tree/8f7a13139ce6b449d5139c34dc0c0c35534c5893"
+  },
+  "main-retest": {
+    "commit": "4770e0354b81521969d3c616f72b711909c29e08",
+    "tree": "0de0a15f5f37906afbfb25331ba58a01c1438414",
+    "zip": "main-4770e03.zip",
+    "sha256": "7561c3d94fa12aafc14cb1843df1772081ebd34c7c8f1836573b3450033f37ee",
+    "files": 170,
+    "url": "https://github.com/ShuhengYu/PhytoFlow/tree/4770e0354b81521969d3c616f72b711909c29e08"
+  }
+}
